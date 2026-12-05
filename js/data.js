@@ -25,6 +25,7 @@ window.PORTFOLIO_DATA = {
         projects: "Projects",
         stack: "Tech Stack",
         experience: "Experience",
+        gallery: "Activities",
         contact: "Contact",
         downloadCv: "Chat Zalo",
         hireMe: "Hire Me",
@@ -183,6 +184,18 @@ window.PORTFOLIO_DATA = {
           "Always prioritize cost optimization for projects, infrastructure, and clients",
         ],
       },
+      gallerySection: {
+        eyebrow: "TEACHING, CONSULTING & CREDENTIALS",
+        title: "Real-World Activities, Workshops & Milestones",
+        subtitle:
+          "Moments from senior lecturing at Aptech Vietnam, technical architecture consulting, Gokisoft engineering teamwork, professional certifications, and FPT milestones.",
+        filters: {
+          all: "All Photos",
+          teaching: "Teaching & Mentoring",
+          consulting: "Tech Consulting",
+          awards: "Credentials & Teams",
+        },
+      },
       contactSection: {
         eyebrow: "LET'S BUILD TOGETHER",
         title: "Need a Senior AI & Fullstack Engineer for Your Next Project?",
@@ -214,6 +227,7 @@ window.PORTFOLIO_DATA = {
         projects: "Dự án",
         stack: "Công nghệ",
         experience: "Kinh nghiệm",
+        gallery: "Hoạt động",
         contact: "Liên hệ",
         downloadCv: "Chat Zalo",
         hireMe: "Hợp tác ngay",
@@ -368,6 +382,18 @@ window.PORTFOLIO_DATA = {
           "Khả năng thích ứng nhanh, tự học liên tục theo làn sóng công nghệ AI mới nhất",
           "Luôn đặt bài toán tối ưu chi phí dự án và hạ tầng lên hàng đầu cho khách hàng",
         ],
+      },
+      gallerySection: {
+        eyebrow: "GIẢNG DẠY, TƯ VẤN & CHỨNG NHẬN",
+        title: "Hình Ảnh Hoạt Động, Hội Thảo & Dấu Ấn Nghề Nghiệp",
+        subtitle:
+          "Khoảnh khắc thực tế từ công tác giảng dạy tại Aptech 54 Lê Thanh Nghị, tư vấn kiến trúc & giải pháp công nghệ, đồng hành cùng đội ngũ Gokisoft, chứng chỉ chuyên môn và kết quả tại FPT.",
+        filters: {
+          all: "Tất cả ảnh",
+          teaching: "Giảng dạy & Đồ án",
+          consulting: "Tư vấn & Kiến trúc",
+          awards: "Chứng chỉ & Đội ngũ",
+        },
       },
       contactSection: {
         eyebrow: "HỢP TÁC TRIỂN KHAI",
@@ -1289,6 +1315,169 @@ window.PORTFOLIO_DATA = {
           "Phát triển các tựa game web nổi bật trên ZingPlay: Bida Card, Bida 9-Ball và game chiến thuật Cấm Giới.",
           "Thiết kế kiến trúc dùng chung cho Android Game Portal và các module game bài / cờ tướng (TLMN Nhất Nhì, TLMN Đếm Lá, Cờ Tướng, Cờ Úp).",
         ],
+      },
+    },
+  ],
+
+  gallery: [
+    {
+      id: "gal-16",
+      category: "awards",
+      date: "2024-10",
+      src: "./assets/gallery/16-fpt-achievement.jpg",
+      caption: {
+        en: "Milestones and engineering achievements at FPT",
+        vi: "Kỷ niệm và kết quả làm việc tại FPT",
+      },
+    },
+    {
+      id: "gal-14",
+      category: "awards",
+      date: "2023-09",
+      src: "./assets/gallery/14-certificate-award.jpg",
+      caption: {
+        en: "Professional certifications and technology awards",
+        vi: "Chứng chỉ chuyên môn và giải thưởng công nghệ",
+      },
+    },
+    {
+      id: "gal-15",
+      category: "awards",
+      date: "2023-09",
+      src: "./assets/gallery/15-gokisoft-team-10.jpg",
+      caption: {
+        en: "Collaborating with the Gokisoft engineering team",
+        vi: "Hình ảnh làm việc cùng đội ngũ kỹ thuật viên Gokisoft",
+      },
+    },
+    {
+      id: "gal-07",
+      category: "consulting",
+      date: "2023-09",
+      src: "./assets/gallery/07-tech-training-01.jpg",
+      caption: {
+        en: "Technology training and enterprise system development",
+        vi: "Thầy Trần Văn Điệp - Đào tạo và phát triển hệ thống công nghệ",
+      },
+    },
+    {
+      id: "gal-08",
+      category: "consulting",
+      date: "2023-09",
+      src: "./assets/gallery/08-tech-consulting-02.jpg",
+      caption: {
+        en: "Software engineering teaching and technical consulting",
+        vi: "Hình ảnh hoạt động giảng dạy và tư vấn công nghệ phần mềm",
+      },
+    },
+    {
+      id: "gal-09",
+      category: "consulting",
+      date: "2023-09",
+      src: "./assets/gallery/09-system-arch-03.jpg",
+      caption: {
+        en: "System architecture and digital transformation discussions",
+        vi: "Thảo luận kiến trúc hệ thống và giải pháp số hóa",
+      },
+    },
+    {
+      id: "gal-10",
+      category: "consulting",
+      date: "2023-09",
+      src: "./assets/gallery/10-web-security-04.jpg",
+      caption: {
+        en: "Advanced web engineering and application security training",
+        vi: "Đào tạo kỹ năng lập trình web nâng cao và bảo mật",
+      },
+    },
+    {
+      id: "gal-11",
+      category: "consulting",
+      date: "2023-09",
+      src: "./assets/gallery/11-project-consult-05.jpg",
+      caption: {
+        en: "Hands-on production project consulting session",
+        vi: "Hình ảnh tư vấn dự án công nghệ thực chiến",
+      },
+    },
+    {
+      id: "gal-12",
+      category: "teaching",
+      date: "2023-09",
+      src: "./assets/gallery/12-student-mentor-06.jpg",
+      caption: {
+        en: "Mentoring developers and career guidance session",
+        vi: "Khoảnh khắc làm việc và định hướng phát triển học viên",
+      },
+    },
+    {
+      id: "gal-13",
+      category: "teaching",
+      date: "2023-09",
+      src: "./assets/gallery/13-first-class-01.jpg",
+      caption: {
+        en: "Opening session of core software programming course",
+        vi: "Hình ảnh buổi học đầu tiên khóa lập trình cơ bản",
+      },
+    },
+    {
+      id: "gal-01",
+      category: "teaching",
+      date: "2022-03",
+      src: "./assets/gallery/01-aptech-practice-01.jpg",
+      caption: {
+        en: "Hands-on lab session at Aptech 54 Le Thanh Nghi",
+        vi: "Giảng viên Trần Văn Điệp tại Aptech 54 Lê Thanh Nghị - Giờ học thực hành",
+      },
+    },
+    {
+      id: "gal-02",
+      category: "teaching",
+      date: "2022-03",
+      src: "./assets/gallery/02-aptech-lecture-02.jpg",
+      caption: {
+        en: "Specialized programming seminar at Aptech",
+        vi: "Giảng viên Trần Văn Điệp giảng dạy chuyên đề lập trình tại Aptech",
+      },
+    },
+    {
+      id: "gal-03",
+      category: "teaching",
+      date: "2022-03",
+      src: "./assets/gallery/03-aptech-class-05.jpg",
+      caption: {
+        en: "Intensive software engineering class at Aptech 54 Le Thanh Nghi",
+        vi: "Lớp học lập trình chuyên sâu Aptech 54 Lê Thanh Nghị",
+      },
+    },
+    {
+      id: "gal-04",
+      category: "teaching",
+      date: "2022-03",
+      src: "./assets/gallery/04-aptech-thesis-07.jpg",
+      caption: {
+        en: "Supervising capstone graduation projects at Aptech",
+        vi: "Hướng dẫn sinh viên thực hiện đồ án tốt nghiệp tại Aptech",
+      },
+    },
+    {
+      id: "gal-05",
+      category: "teaching",
+      date: "2022-03",
+      src: "./assets/gallery/05-aptech-sharing-04.jpg",
+      caption: {
+        en: "IT career sharing and networking session at Aptech",
+        vi: "Giao lưu và chia sẻ kinh nghiệm nghề nghiệp IT tại Aptech",
+      },
+    },
+    {
+      id: "gal-06",
+      category: "teaching",
+      date: "2022-03",
+      src: "./assets/gallery/06-aptech-defense-06.jpg",
+      caption: {
+        en: "Capstone project defense panel at Aptech 54 Le Thanh Nghi",
+        vi: "Buổi bảo vệ đồ án của học viên Aptech 54 Lê Thanh Nghị",
       },
     },
   ],

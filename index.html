@@ -23,7 +23,7 @@
   <link rel="icon" href="./favicon.ico?v=20261205-5" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png?v=20261205-5" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261205-5" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261205-7" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261205-10" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -45,6 +45,7 @@
         <a href="#projects" data-i18n="nav.projects">Projects</a>
         <a href="#tech-stack" data-i18n="nav.stack">Tech Stack</a>
         <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#gallery" data-i18n="nav.gallery">Activities</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
@@ -257,6 +258,20 @@
       </div>
     </section>
 
+    <!-- Activities, Teaching & Credentials Gallery -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="gallerySection.eyebrow">TEACHING, CONSULTING &amp; CREDENTIALS</span>
+          <h2 class="section-title" data-i18n="gallerySection.title">Real-World Activities, Workshops &amp; Milestones</h2>
+          <p class="section-subtitle" data-i18n="gallerySection.subtitle"></p>
+        </div>
+
+        <div class="filter-bar" id="galleryFilters" role="tablist" aria-label="Activity Photo Categories"></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
     <!-- Contact / Hire Me -->
     <section class="section" id="contact">
       <div class="container">
@@ -316,9 +331,25 @@
     </div>
   </div>
 
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-panel">
+      <button id="lightboxCloseBtn" class="modal-close lightbox-close" type="button" aria-label="Close">×</button>
+      <button id="lightboxPrevBtn" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption class="lightbox-footer">
+          <span id="lightboxMeta" class="project-badge"></span>
+          <p id="lightboxCaption"></p>
+        </figcaption>
+      </figure>
+      <button id="lightboxNextBtn" class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/data.js?v=20261205-9"></script>
-  <script src="./js/app.js?v=20261205-9"></script>
+  <script src="./js/data.js?v=20261205-10"></script>
+  <script src="./js/app.js?v=20261205-10"></script>
 </body>
 </html>

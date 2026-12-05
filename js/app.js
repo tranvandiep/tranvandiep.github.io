@@ -12,8 +12,10 @@
     lang: localStorage.getItem("jt_lang") || "en",
     theme: localStorage.getItem("jt_theme") || "dark",
     category: "all",
+    galleryCategory: "all",
     activeNodeId: "orchestrator",
     openProjectId: null,
+    lightboxIndex: -1,
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -260,6 +262,95 @@
     }
   }
 
+  function getFilteredGallery() {
+    const items = DATA.gallery || [];
+    return state.galleryCategory === "all"
+      ? items
+      : items.filter((g) => g.category === state.galleryCategory);
+  }
+
+  function renderGalleryFilters() {
+    const filters = DATA.i18n[state.lang].gallerySection?.filters;
+    const bar = $("#galleryFilters");
+    if (!bar || !filters) return;
+    const items = DATA.gallery || [];
+    const counts = {
+      all: items.length,
+      teaching: items.filter((g) => g.category === "teaching").length,
+      consulting: items.filter((g) => g.category === "consulting").length,
+      awards: items.filter((g) => g.category === "awards").length,
+    };
+
+    bar.innerHTML = Object.entries(filters)
+      .map(
+        ([key, label]) => `
+      <button
+        type="button"
+        class="filter-btn ${state.galleryCategory === key ? "active" : ""}"
+        data-gallery-cat="${key}"
+        role="tab"
+        aria-selected="${state.galleryCategory === key}"
+      >${label} (${counts[key] ?? 0})</button>`
+      )
+      .join("");
+
+    $$(".filter-btn", bar).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.galleryCategory = btn.getAttribute("data-gallery-cat");
+        renderGalleryFilters();
+        renderGallery();
+      });
+    });
+  }
+
+  function renderGallery() {
+    const grid = $("#galleryGrid");
+    if (!grid) return;
+    const list = getFilteredGallery();
+    grid.innerHTML = list
+      .map(
+        (item, idx) => `
+      <figure class="gallery-card" data-gallery-idx="${idx}" tabindex="0" role="button">
+        <div class="gallery-thumb">
+          <img src="${item.src}" alt="${item.caption[state.lang]}" loading="lazy" />
+          <span class="gallery-date">${item.date}</span>
+        </div>
+        <figcaption class="gallery-caption">${item.caption[state.lang]}</figcaption>
+      </figure>`
+      )
+      .join("");
+
+    $$(".gallery-card", grid).forEach((card) => {
+      const open = () => openLightbox(Number(card.getAttribute("data-gallery-idx")));
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  function openLightbox(idx) {
+    const list = getFilteredGallery();
+    if (!list.length) return;
+    state.lightboxIndex = ((idx % list.length) + list.length) % list.length;
+    const item = list[state.lightboxIndex];
+    $("#lightboxImg").src = item.src;
+    $("#lightboxImg").alt = item.caption[state.lang];
+    $("#lightboxMeta").textContent = `${item.date} · ${state.lightboxIndex + 1} / ${list.length}`;
+    $("#lightboxCaption").textContent = item.caption[state.lang];
+    $("#lightboxModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    state.lightboxIndex = -1;
+    $("#lightboxModal")?.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
   function openProjectModal(projectId) {
     const p = DATA.projects.find((item) => item.id === projectId);
     if (!p) return;
@@ -313,7 +404,10 @@
     renderProjects();
     renderTechStack();
     renderExperience();
+    renderGalleryFilters();
+    renderGallery();
     if (state.openProjectId) openProjectModal(state.openProjectId);
+    if (state.lightboxIndex >= 0) openLightbox(state.lightboxIndex);
   }
 
   function bindEvents() {
@@ -363,13 +457,26 @@
       }
     });
 
-    // Modal close
+    // Modal & Lightbox close + keyboard nav
     $("#modalCloseBtn")?.addEventListener("click", closeProjectModal);
     $("#projectModal")?.addEventListener("click", (e) => {
       if (e.target.id === "projectModal") closeProjectModal();
     });
+    $("#lightboxCloseBtn")?.addEventListener("click", closeLightbox);
+    $("#lightboxPrevBtn")?.addEventListener("click", () => openLightbox(state.lightboxIndex - 1));
+    $("#lightboxNextBtn")?.addEventListener("click", () => openLightbox(state.lightboxIndex + 1));
+    $("#lightboxModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "lightboxModal") closeLightbox();
+    });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && state.openProjectId) closeProjectModal();
+      if (e.key === "Escape") {
+        if (state.openProjectId) closeProjectModal();
+        if (state.lightboxIndex >= 0) closeLightbox();
+      } else if (state.lightboxIndex >= 0 && e.key === "ArrowLeft") {
+        openLightbox(state.lightboxIndex - 1);
+      } else if (state.lightboxIndex >= 0 && e.key === "ArrowRight") {
+        openLightbox(state.lightboxIndex + 1);
+      }
     });
 
     // Reveal observer
