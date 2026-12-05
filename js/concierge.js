@@ -82,8 +82,8 @@
       };
     }
 
-    // 1. Contact / Hire / CV / Cost Optimization
-    if (/(contact|hire|email|cv|resume|lien he|thue|hop tac|tai cv|gia|chi phi|cost|roi|upwork|github)/.test(q)) {
+    // 1. Contact / Hire / CV / Cost Optimization (strict word boundaries so "android" never matches "roi")
+    if (/\b(contact|hire|email|cv|resume|lien he|thue|hop tac|tai cv|chi phi|cost|roi|upwork|github)\b/.test(q)) {
       return {
         type: "contact",
         targetId: "center",
@@ -154,7 +154,8 @@
       };
     }
 
-    // 4. Tech Stack Match
+    // 4. Tech Stack Match (skip if user explicitly asks for projects/san pham without asking for tech/stack)
+    const askingProjectsExplicitly = /\b(du an|project|projects|san pham|showcase)\b/.test(q);
     let bestTech = null;
     let bestTechScore = 0;
     for (const tg of TECH_GROUP_KEYWORDS) {
@@ -168,7 +169,7 @@
       }
     }
 
-    if (bestTech && (askingTechExplicitly || bestTechScore >= 3)) {
+    if (bestTech && !(askingProjectsExplicitly && !askingTechExplicitly) && (askingTechExplicitly || bestTechScore >= 3)) {
       const groupObj = DATA.techStack[bestTech.index];
       const groupTitle = groupObj.group[lang];
       return {
