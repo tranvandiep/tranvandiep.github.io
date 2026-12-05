@@ -83,16 +83,16 @@
     }
 
     // 1. Contact / Hire / CV / Cost Optimization (strict word boundaries so "android" never matches "roi")
-    if (/\b(contact|hire|email|cv|resume|lien he|thue|hop tac|tai cv|chi phi|cost|roi|upwork|github)\b/.test(q)) {
+    if (/\b(contact|hire|email|cv|resume|zalo|phone|sdt|lien he|thue|hop tac|tai cv|chi phi|cost|roi|upwork|github)\b/.test(q)) {
       return {
         type: "contact",
         targetId: "center",
         speech: isVi
-          ? "Tôi luôn sẵn sàng hợp tác dự án AI & Fullstack với tiêu chí tối ưu chi phí và hiệu năng!"
-          : "I'm open for AI & Fullstack contracts — always prioritizing performance and client cost optimization!",
+          ? "Nhắn trực tiếp Zalo 0967 025 996 để nhận CV & trao đổi dự án AI / Fullstack nhé!"
+          : "Message me directly on Zalo (0967 025 996) to request my CV or discuss your project!",
         reply: isVi
-          ? "Tôi đã mở bảng **Liên hệ & Tải CV** bên phải. Bạn có thể gửi email trực tiếp tới **tranvandiep.it@gmail.com** hoặc tải bản CV PDF đầy đủ."
-          : "I've opened my **Contact & CV** panel on the right. Reach me directly at **tranvandiep.it@gmail.com** or download my full PDF CV.",
+          ? "Tôi đã mở bảng **Liên hệ & Nhận CV qua Zalo** bên phải. Bạn có thể chat trực tiếp Zalo **0967 025 996** hoặc gửi email tới **tranvandiep.it@gmail.com**."
+          : "I've opened my **Contact & Zalo** panel on the right. Chat directly on Zalo **0967 025 996** or email **tranvandiep.it@gmail.com**.",
         suggestions: [],
       };
     }

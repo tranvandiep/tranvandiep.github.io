@@ -9,8 +9,9 @@ window.PORTFOLIO_DATA = {
     name: "Jack Tran",
     shortMark: "JT",
     email: "tranvandiep.it@gmail.com",
+    phone: "0967025996",
+    zalo: "https://zalo.me/0967025996",
     github: "https://github.com/tranvandiep",
-    cvUrl: "./assets/CV_Jack_Tran_Senior_Fullstack_AI.pdf",
     location: "Vietnam · Remote Worldwide",
     experienceYears: "15+",
     projectsShipped: "25+",
@@ -37,7 +38,7 @@ window.PORTFOLIO_DATA = {
           "15+ years delivering high-scale Web, Mobile, and Distributed platforms for FPT, Sony Bravia, NTT Docomo, and VNG — now specializing in Agentic AI workflows (LangGraph, LangChain, OpenClaw, PicoClaw, n8n) engineered with relentless focus on reliability and cost optimization.",
         ctaPrimary: "Start a Project",
         ctaSecondary: "Explore Projects",
-        ctaCv: "Download CV (PDF)",
+        ctaCv: "Request CV via Zalo",
         metrics: [
           { value: "15+", label: "Years Engineering" },
           { value: "25+", label: "AI & Enterprise Products" },
@@ -187,11 +188,11 @@ window.PORTFOLIO_DATA = {
         title: "Need a Senior AI & Fullstack Engineer for Your Next Project?",
         subtitle:
           "Open for freelance contracts, AI agent builds, enterprise system modernization, and technical consulting. Fast response, transparent scope, and cost-conscious execution.",
-        emailCta: "Send Email",
+        emailCta: "Chat on Zalo (0967 025 996)",
         copyEmail: "Copy Email",
         copied: "Email Copied!",
         githubCta: "GitHub Profile",
-        cvCta: "Download Full CV",
+        cvCta: "Send Email",
         inquiryTitle: "Ideal Project Engagements",
         engagements: [
           "AI Agent & Multi-Agent Automation (LangGraph, LangChain, OpenClaw, n8n)",
@@ -226,7 +227,7 @@ window.PORTFOLIO_DATA = {
           "Hơn 15 năm phát triển các nền tảng Web, Mobile và hệ thống phân tán quy mô lớn cho FPT, Sony Bravia, NTT Docomo và VNG — hiện tập trung chuyên sâu vào Agentic AI (LangGraph, LangChain, OpenClaw, PicoClaw, n8n) với tiêu chí tối ưu hiệu năng và chi phí cho khách hàng.",
         ctaPrimary: "Trao đổi dự án",
         ctaSecondary: "Xem dự án tiêu biểu",
-        ctaCv: "Tải CV (PDF)",
+        ctaCv: "Nhận CV qua Zalo",
         metrics: [
           { value: "15+", label: "Năm kinh nghiệm" },
           { value: "25+", label: "Sản phẩm AI & Doanh nghiệp" },
@@ -373,11 +374,11 @@ window.PORTFOLIO_DATA = {
         title: "Bạn Cần Một Kỹ Sư AI Agent & Senior Fullstack Cho Dự Án Tiếp Theo?",
         subtitle:
           "Sẵn sàng nhận dự án Freelance, xây dựng AI Agent tự động hóa, nâng cấp hệ thống doanh nghiệp hoặc tư vấn kiến trúc. Phản hồi nhanh, minh bạch phạm vi và luôn tối ưu chi phí.",
-        emailCta: "Gửi Email ngay",
+        emailCta: "Chat Zalo (0967 025 996)",
         copyEmail: "Sao chép Email",
         copied: "Đã sao chép Email!",
         githubCta: "Xem GitHub",
-        cvCta: "Tải CV đầy đủ",
+        cvCta: "Gửi Email",
         inquiryTitle: "Các Hạng Mục Hợp Tác Phù Hợp Nhất",
         engagements: [
           "Xây dựng AI Agent & Tự động hóa Multi-Agent (LangGraph, LangChain, OpenClaw, n8n)",

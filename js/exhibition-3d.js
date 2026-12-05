@@ -31,8 +31,8 @@ const UI_TEXT = {
     inputPlaceholder: "Ask about any project or tech (e.g. Master Orchestrator, FPT Chat, AI stack)...",
     send: "Ask",
     controlsHint: "Drag to orbit · Scroll to zoom · Click any booth or ask Jack below",
-    cv: "Download CV",
-    contact: "Contact Jack",
+    cv: "Request CV (Zalo)",
+    contact: "Chat Zalo",
     overview: "Overview",
     responsibilities: "Key Responsibilities & Impact",
     technologies: "Technologies",
@@ -44,7 +44,7 @@ const UI_TEXT = {
       { label: "AI Tech Stack", query: "AI tech stack" },
       { label: "FPT Chat", query: "FPT Chat" },
       { label: "Gate Defence AI", query: "Gate Defence" },
-      { label: "Contact & CV", query: "contact and cv" },
+      { label: "Contact via Zalo", query: "contact and cv" },
     ],
     welcomeSpeech: "Welcome! I'm Jack Tran. Click any booth or ask me below and I'll walk over to present it!",
     welcomeChat: "Welcome to my **3D Exhibition Hall**! Ask me about any project (e.g. **Master Orchestrator**, **FPT Chat**, **Gate Defence**) or tech stack (**AI**, **Spring Boot**, **Flutter**), or click directly on any booth.",
@@ -59,8 +59,8 @@ const UI_TEXT = {
     inputPlaceholder: "Hỏi về dự án hoặc công nghệ (vd: Master Orchestrator, FPT Chat, công nghệ AI)...",
     send: "Hỏi",
     controlsHint: "Kéo chuột để xoay · Cuộn để thu phóng · Click gian hàng hoặc hỏi Jack bên dưới",
-    cv: "Tải CV (PDF)",
-    contact: "Liên hệ Jack",
+    cv: "Nhận CV qua Zalo",
+    contact: "Chat Zalo",
     overview: "Tổng quan",
     responsibilities: "Vai trò & Đóng góp chính",
     technologies: "Công nghệ sử dụng",
@@ -72,7 +72,7 @@ const UI_TEXT = {
       { label: "Công nghệ AI", query: "công nghệ AI" },
       { label: "FPT Chat", query: "FPT Chat" },
       { label: "Gate Defence AI", query: "Gate Defence" },
-      { label: "Liên hệ & CV", query: "liên hệ tải cv" },
+      { label: "Liên hệ Zalo", query: "liên hệ tải cv" },
     ],
     welcomeSpeech: "Xin chào! Tôi là Jack Tran. Hãy click vào gian hàng bất kỳ hoặc đặt câu hỏi bên dưới, tôi sẽ đi tới giới thiệu ngay!",
     welcomeChat: "Chào mừng đến **Phòng Triển Lãm 3D** của tôi! Bạn có thể hỏi về bất kỳ dự án nào (**Master Orchestrator**, **FPT Chat**, **Gate Defence**, **POS**...) hoặc công nghệ (**AI**, **Spring Boot**, **Flutter**), hay click thẳng vào gian hàng 3D.",
@@ -1250,6 +1250,7 @@ function openContactDrawer() {
     <div>
       <h4 class="drawer-section-label">DIRECT LINKS</h4>
       <div class="drawer-related-list">
+        <a class="drawer-related-btn" href="${DATA.profile.zalo}" target="_blank" rel="noopener noreferrer">💬 Zalo: 0967 025 996</a>
         <button type="button" class="drawer-related-btn" id="drawerCopyEmailBtn">📋 ${DATA.profile.email}</button>
         <a class="drawer-related-btn" href="${DATA.profile.github}" target="_blank" rel="noopener noreferrer">↗ GitHub</a>
       </div>
