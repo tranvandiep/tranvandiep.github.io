@@ -262,65 +262,38 @@
     }
   }
 
-  function getFilteredGallery() {
-    const items = DATA.gallery || [];
-    return state.galleryCategory === "all"
-      ? items
-      : items.filter((g) => g.category === state.galleryCategory);
-  }
-
-  function renderGalleryFilters() {
-    const filters = DATA.i18n[state.lang].gallerySection?.filters;
-    const bar = $("#galleryFilters");
-    if (!bar || !filters) return;
-    const items = DATA.gallery || [];
-    const counts = {
-      all: items.length,
-      teaching: items.filter((g) => g.category === "teaching").length,
-      consulting: items.filter((g) => g.category === "consulting").length,
-      awards: items.filter((g) => g.category === "awards").length,
-    };
-
-    bar.innerHTML = Object.entries(filters)
-      .map(
-        ([key, label]) => `
-      <button
-        type="button"
-        class="filter-btn ${state.galleryCategory === key ? "active" : ""}"
-        data-gallery-cat="${key}"
-        role="tab"
-        aria-selected="${state.galleryCategory === key}"
-      >${label} (${counts[key] ?? 0})</button>`
-      )
-      .join("");
-
-    $$(".filter-btn", bar).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.galleryCategory = btn.getAttribute("data-gallery-cat");
-        renderGalleryFilters();
-        renderGallery();
-      });
-    });
+  function getGalleryItems() {
+    return DATA.gallery || [];
   }
 
   function renderGallery() {
     const grid = $("#galleryGrid");
     if (!grid) return;
-    const list = getFilteredGallery();
+    const list = getGalleryItems();
+    // Balanced Bento span layout for 16 items: 2*(2x2) + 2*(2x1) + 12*(1x1) = 24 cells (6 exact rows)
+    const spanMap = {
+      0: "span-2x2",
+      4: "span-2x1",
+      9: "span-2x2",
+      14: "span-2x1",
+    };
+
     grid.innerHTML = list
-      .map(
-        (item, idx) => `
-      <figure class="gallery-card" data-gallery-idx="${idx}" tabindex="0" role="button">
-        <div class="gallery-thumb">
-          <img src="${item.src}" alt="${item.caption[state.lang]}" loading="lazy" />
-          <span class="gallery-date">${item.date}</span>
-        </div>
-        <figcaption class="gallery-caption">${item.caption[state.lang]}</figcaption>
-      </figure>`
-      )
+      .map((item, idx) => {
+        const spanClass = spanMap[idx] || "";
+        return `
+      <figure class="bento-item ${spanClass}" data-gallery-idx="${idx}" tabindex="0" role="button">
+        <img src="${item.src}" alt="${item.caption[state.lang]}" loading="lazy" />
+        <span class="bento-top-badge" aria-hidden="true">↗</span>
+        <figcaption class="bento-overlay">
+          <span class="bento-date">${item.date}</span>
+          <p class="bento-caption">${item.caption[state.lang]}</p>
+        </figcaption>
+      </figure>`;
+      })
       .join("");
 
-    $$(".gallery-card", grid).forEach((card) => {
+    $$(".bento-item", grid).forEach((card) => {
       const open = () => openLightbox(Number(card.getAttribute("data-gallery-idx")));
       card.addEventListener("click", open);
       card.addEventListener("keydown", (e) => {
@@ -333,7 +306,7 @@
   }
 
   function openLightbox(idx) {
-    const list = getFilteredGallery();
+    const list = getGalleryItems();
     if (!list.length) return;
     state.lightboxIndex = ((idx % list.length) + list.length) % list.length;
     const item = list[state.lightboxIndex];
@@ -404,7 +377,6 @@
     renderProjects();
     renderTechStack();
     renderExperience();
-    renderGalleryFilters();
     renderGallery();
     if (state.openProjectId) openProjectModal(state.openProjectId);
     if (state.lightboxIndex >= 0) openLightbox(state.lightboxIndex);
