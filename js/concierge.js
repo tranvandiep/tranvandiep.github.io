@@ -88,10 +88,10 @@
         type: "contact",
         targetId: "center",
         speech: isVi
-          ? "Nhắn trực tiếp Zalo 0967 025 996 để nhận CV & trao đổi dự án AI / Fullstack nhé!"
-          : "Message me directly on Zalo (0967 025 996) to request my CV or discuss your project!",
+          ? "Nhắn trực tiếp Zalo 0967 025 996 để trao đổi về dự án AI / Fullstack nhé!"
+          : "Message me directly on Zalo (0967 025 996) to discuss your AI or Fullstack project!",
         reply: isVi
-          ? "Tôi đã mở bảng **Liên hệ & Nhận CV qua Zalo** bên phải. Bạn có thể chat trực tiếp Zalo **0967 025 996** hoặc gửi email tới **tranvandiep.it@gmail.com**."
+          ? "Tôi đã mở bảng **Liên hệ Zalo** bên phải. Bạn có thể chat trực tiếp Zalo **0967 025 996** hoặc gửi email tới **tranvandiep.it@gmail.com**."
           : "I've opened my **Contact & Zalo** panel on the right. Chat directly on Zalo **0967 025 996** or email **tranvandiep.it@gmail.com**.",
         suggestions: [],
       };
@@ -265,7 +265,7 @@
         { type: "project", id: "master-orchestrator", label: "Master Orchestrator" },
         { type: "tech", id: "tech-0", label: isVi ? "Công nghệ AI" : "AI Stack" },
         { type: "project", id: "fpt-chat", label: "FPT Chat" },
-        { type: "contact", id: "center", label: isVi ? "Liên hệ & CV" : "Contact & CV" },
+        { type: "contact", id: "center", label: isVi ? "Liên hệ Zalo" : "Chat on Zalo" },
       ],
     };
   }

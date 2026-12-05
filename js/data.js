@@ -26,7 +26,7 @@ window.PORTFOLIO_DATA = {
         stack: "Tech Stack",
         experience: "Experience",
         contact: "Contact",
-        downloadCv: "Download CV",
+        downloadCv: "Chat Zalo",
         hireMe: "Hire Me",
       },
       hero: {
@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA = {
           "15+ years delivering high-scale Web, Mobile, and Distributed platforms for FPT, Sony Bravia, NTT Docomo, and VNG — now specializing in Agentic AI workflows (LangGraph, LangChain, OpenClaw, PicoClaw, n8n) engineered with relentless focus on reliability and cost optimization.",
         ctaPrimary: "Start a Project",
         ctaSecondary: "Explore Projects",
-        ctaCv: "Request CV via Zalo",
+        ctaCv: "Chat Zalo: 0967 025 996",
         metrics: [
           { value: "15+", label: "Years Engineering" },
           { value: "25+", label: "AI & Enterprise Products" },
@@ -215,7 +215,7 @@ window.PORTFOLIO_DATA = {
         stack: "Công nghệ",
         experience: "Kinh nghiệm",
         contact: "Liên hệ",
-        downloadCv: "Tải CV",
+        downloadCv: "Chat Zalo",
         hireMe: "Hợp tác ngay",
       },
       hero: {
@@ -227,7 +227,7 @@ window.PORTFOLIO_DATA = {
           "Hơn 15 năm phát triển các nền tảng Web, Mobile và hệ thống phân tán quy mô lớn cho FPT, Sony Bravia, NTT Docomo và VNG — hiện tập trung chuyên sâu vào Agentic AI (LangGraph, LangChain, OpenClaw, PicoClaw, n8n) với tiêu chí tối ưu hiệu năng và chi phí cho khách hàng.",
         ctaPrimary: "Trao đổi dự án",
         ctaSecondary: "Xem dự án tiêu biểu",
-        ctaCv: "Nhận CV qua Zalo",
+        ctaCv: "Liên hệ Zalo: 0967 025 996",
         metrics: [
           { value: "15+", label: "Năm kinh nghiệm" },
           { value: "25+", label: "Sản phẩm AI & Doanh nghiệp" },
