@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jack Tran — Agentic AI & Senior Fullstack Engineer (15+ Years)</title>
+  <meta
+    name="description"
+    content="Jack Tran — Senior Fullstack Web, Mobile & Agentic AI Engineer (15+ years). Building production AI Agents (LangGraph, LangChain, OpenClaw, PicoClaw, n8n, Claude, Gemini) and enterprise Spring Boot, Kafka, React, Kotlin, Swift & Flutter systems."
+  />
+  <meta property="og:title" content="Jack Tran — Agentic AI & Senior Fullstack Architect" />
+  <meta
+    property="og:description"
+    content="15+ years building mission-critical Web, Mobile & Agentic AI systems with strict focus on performance and cost optimization."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Jack Tran Home">
+        <span class="brand-mark">JT</span>
+        <span class="brand-text">
+          <span class="brand-name">JACK TRAN</span>
+          <span class="brand-role">AI Agent &amp; Senior Fullstack</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#ai-systems" data-i18n="nav.ai">AI Systems</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#tech-stack" data-i18n="nav.stack">Tech Stack</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" class="icon-pill" type="button" title="Switch Language (EN / VI)">VI</button>
+        <button id="themeToggle" class="icon-pill" type="button" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">☀</button>
+        <a href="#contact" class="btn btn-primary btn-sm header-cta" data-i18n="nav.hireMe">Hire Me</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.badge">Available for Freelance &amp; Contract Projects · Remote Worldwide</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="hero.titleTop">Engineering Production</span>
+            <span class="gradient-text" data-i18n="hero.titleAccent">AI Agents</span>
+            <span data-i18n="hero.titleBottom">&amp; Enterprise Fullstack Systems</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle"></p>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary" data-i18n="hero.ctaPrimary">Start a Project</a>
+            <a href="#projects" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Explore Projects</a>
+            <a
+              id="heroCvBtn"
+              href="./assets/CV_Jack_Tran_Senior_Fullstack_AI.pdf"
+              download
+              class="btn btn-ghost"
+              data-i18n="hero.ctaCv"
+            >Download CV (PDF)</a>
+          </div>
+
+          <div class="hero-metrics" id="heroMetrics"></div>
+        </div>
+
+        <!-- Interactive Agentic AI Architecture Panel -->
+        <aside class="ai-console" aria-label="Interactive Agentic AI Architecture">
+          <div class="ai-console-header">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="console-title" data-i18n="hero.diagramTitle">AGENTIC AI PRODUCTION ARCHITECTURE</span>
+          </div>
+
+          <div class="ai-diagram-wrap">
+            <svg class="ai-svg" viewBox="0 0 740 245" role="img" aria-label="Agentic AI workflow diagram">
+              <defs>
+                <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                </marker>
+              </defs>
+
+              <!-- Base Connections -->
+              <path class="edge-base" d="M 155 120 L 210 120" />
+              <path class="edge-base" d="M 355 104 C 385 104, 385 52, 412 52" />
+              <path class="edge-base" d="M 355 136 C 385 136, 385 192, 412 192" />
+              <path class="edge-base" d="M 556 52 C 584 52, 584 104, 606 104" />
+              <path class="edge-base" d="M 556 192 C 584 192, 584 136, 606 136" />
+
+              <!-- Animated Signal Flows -->
+              <path class="edge-flow" d="M 155 120 L 208 120" marker-end="url(#arrowCyan)" />
+              <path class="edge-flow" d="M 355 104 C 385 104, 385 52, 410 52" marker-end="url(#arrowCyan)" />
+              <path class="edge-flow edge-flow-alt" d="M 355 136 C 385 136, 385 192, 410 192" marker-end="url(#arrowCyan)" />
+              <path class="edge-flow" d="M 556 52 C 584 52, 584 104, 604 104" marker-end="url(#arrowCyan)" />
+              <path class="edge-flow edge-flow-alt" d="M 556 192 C 584 192, 584 136, 604 136" marker-end="url(#arrowCyan)" />
+
+              <!-- Clickable Nodes -->
+              <g class="ai-node" data-node-id="trigger" tabindex="0" role="button">
+                <rect x="14" y="92" width="140" height="56" rx="12" />
+                <text x="84" y="116" text-anchor="middle" class="ai-node-title">Enterprise Event</text>
+                <text x="84" y="134" text-anchor="middle" class="ai-node-sub">Web · Mobile · API</text>
+              </g>
+
+              <g class="ai-node active" data-node-id="orchestrator" tabindex="0" role="button">
+                <rect x="212" y="88" width="144" height="64" rx="12" />
+                <text x="284" y="115" text-anchor="middle" class="ai-node-title">Agentic Router</text>
+                <text x="284" y="135" text-anchor="middle" class="ai-node-sub">LangGraph · OpenClaw</text>
+              </g>
+
+              <g class="ai-node" data-node-id="llm" tabindex="0" role="button">
+                <rect x="414" y="24" width="142" height="56" rx="12" />
+                <text x="485" y="48" text-anchor="middle" class="ai-node-title">LLM Reasoning</text>
+                <text x="485" y="66" text-anchor="middle" class="ai-node-sub">Claude · Gemini</text>
+              </g>
+
+              <g class="ai-node" data-node-id="automation" tabindex="0" role="button">
+                <rect x="414" y="164" width="142" height="56" rx="12" />
+                <text x="485" y="188" text-anchor="middle" class="ai-node-title">Workflow Engine</text>
+                <text x="485" y="206" text-anchor="middle" class="ai-node-sub">n8n · PicoClaw</text>
+              </g>
+
+              <g class="ai-node" data-node-id="enterprise" tabindex="0" role="button">
+                <rect x="608" y="92" width="120" height="56" rx="12" />
+                <text x="668" y="116" text-anchor="middle" class="ai-node-title">Prod Core</text>
+                <text x="668" y="134" text-anchor="middle" class="ai-node-sub">Spring · K8s</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="ai-node-inspector" id="aiInspector">
+            <div class="inspector-top">
+              <span class="inspector-title" id="inspectorTitle"></span>
+              <span class="inspector-hint" data-i18n="hero.diagramHint">Click any node to inspect</span>
+            </div>
+            <p class="inspector-desc" id="inspectorDesc"></p>
+            <div class="inspector-metrics" id="inspectorMetrics"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- AI Systems Core Section -->
+    <section class="section" id="ai-systems">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="aiSection.eyebrow">CORE SPECIALIZATION</span>
+          <h2 class="section-title" data-i18n="aiSection.title">Agentic AI &amp; Intelligent Automation</h2>
+          <p class="section-subtitle" data-i18n="aiSection.subtitle"></p>
+        </div>
+        <div class="pillars-grid" id="aiPillarsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Client Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="servicesSection.eyebrow">HOW I HELP CLIENTS</span>
+          <h2 class="section-title" data-i18n="servicesSection.title">Built to Deliver Fast, Reliable &amp; Cost-Effective Outcomes</h2>
+          <p class="section-subtitle" data-i18n="servicesSection.subtitle"></p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="projectsSection.eyebrow">PROVEN TRACK RECORD</span>
+          <h2 class="section-title" data-i18n="projectsSection.title">Featured AI &amp; Enterprise Projects</h2>
+          <p class="section-subtitle" data-i18n="projectsSection.subtitle"></p>
+        </div>
+
+        <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Project Categories"></div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Matrix -->
+    <section class="section" id="tech-stack">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="stackSection.eyebrow">TECHNICAL ARSENAL</span>
+          <h2 class="section-title" data-i18n="stackSection.title">Full-Spectrum Engineering Stack</h2>
+          <p class="section-subtitle" data-i18n="stackSection.subtitle"></p>
+        </div>
+        <div class="stack-grid" id="stackGrid"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="experienceSection.eyebrow">CAREER &amp; CREDENTIALS</span>
+          <h2 class="section-title" data-i18n="experienceSection.title">15 Years of Continuous Engineering Growth</h2>
+          <p class="section-subtitle" data-i18n="experienceSection.subtitle"></p>
+        </div>
+
+        <div class="exp-layout">
+          <div class="timeline" id="experienceTimeline"></div>
+
+          <div class="edu-panel">
+            <div class="edu-card reveal">
+              <h3 data-i18n="experienceSection.educationTitle">Education &amp; Credentials</h3>
+              <div class="edu-list" id="educationList"></div>
+            </div>
+            <div class="edu-card reveal">
+              <h3 data-i18n="experienceSection.advantagesTitle">Engineering Principles</h3>
+              <ul class="check-list" id="advantagesList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Hire Me -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <span class="eyebrow" data-i18n="contactSection.eyebrow">LET'S BUILD TOGETHER</span>
+            <h2 class="section-title" data-i18n="contactSection.title">Need a Senior AI &amp; Fullstack Engineer?</h2>
+            <p class="section-subtitle" data-i18n="contactSection.subtitle"></p>
+
+            <div class="contact-actions">
+              <a id="mailtoBtn" href="mailto:ziczacgroup@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20AI%20%26%20Fullstack%20Engineering" class="btn btn-primary" data-i18n="contactSection.emailCta">Send Email</a>
+              <button id="copyEmailBtn" type="button" class="btn btn-secondary" data-i18n="contactSection.copyEmail">Copy Email</button>
+              <a id="githubBtn" href="https://github.com/tranvandiep" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="contactSection.githubCta">GitHub Profile</a>
+              <a href="./assets/CV_Jack_Tran_Senior_Fullstack_AI.pdf" download class="btn btn-ghost" data-i18n="contactSection.cvCta">Download Full CV</a>
+            </div>
+          </div>
+
+          <div class="engagement-box">
+            <h3 data-i18n="contactSection.inquiryTitle">Ideal Project Engagements</h3>
+            <ul class="check-list" id="engagementsList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow">2026</span> Jack Tran · <span data-i18n="footer.rights">All rights reserved.</span></span>
+      <span data-i18n="footer.note">Crafted for high-impact AI &amp; Fullstack collaborations.</span>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="project-badge" id="modalBadge"></span>
+          <h3 class="section-title" id="modalTitle" style="margin-top: 10px; font-size: 1.55rem;"></h3>
+        </div>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-block">
+        <h4 id="modalOverviewLabel">Overview</h4>
+        <p id="modalOverview"></p>
+      </div>
+      <div class="modal-block">
+        <h4 id="modalRespLabel">Responsibilities</h4>
+        <ul class="check-list" id="modalRespList"></ul>
+      </div>
+      <div class="modal-block" style="margin-bottom: 0;">
+        <h4 id="modalTechLabel">Technologies</h4>
+        <div class="tech-pills" id="modalTechPills"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
