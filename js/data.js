@@ -8,7 +8,7 @@ window.PORTFOLIO_DATA = {
   profile: {
     name: "Jack Tran",
     shortMark: "JT",
-    email: "ziczacgroup@gmail.com",
+    email: "tranvandiep.it@gmail.com",
     github: "https://github.com/tranvandiep",
     cvUrl: "./assets/CV_Jack_Tran_Senior_Fullstack_AI.pdf",
     location: "Vietnam · Remote Worldwide",

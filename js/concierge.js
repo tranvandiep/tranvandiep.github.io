@@ -91,8 +91,8 @@
           ? "Tôi luôn sẵn sàng hợp tác dự án AI & Fullstack với tiêu chí tối ưu chi phí và hiệu năng!"
           : "I'm open for AI & Fullstack contracts — always prioritizing performance and client cost optimization!",
         reply: isVi
-          ? "Tôi đã mở bảng **Liên hệ & Tải CV** bên phải. Bạn có thể gửi email trực tiếp tới **ziczacgroup@gmail.com** hoặc tải bản CV PDF đầy đủ."
-          : "I've opened my **Contact & CV** panel on the right. Reach me directly at **ziczacgroup@gmail.com** or download my full PDF CV.",
+          ? "Tôi đã mở bảng **Liên hệ & Tải CV** bên phải. Bạn có thể gửi email trực tiếp tới **tranvandiep.it@gmail.com** hoặc tải bản CV PDF đầy đủ."
+          : "I've opened my **Contact & CV** panel on the right. Reach me directly at **tranvandiep.it@gmail.com** or download my full PDF CV.",
         suggestions: [],
       };
     }
