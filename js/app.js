@@ -14,6 +14,8 @@
     category: "all",
     galleryCategory: "all",
     activeNodeId: "orchestrator",
+    activeWorkflowId: "crm",
+    workflowPaused: false,
     openProjectId: null,
     lightboxIndex: -1,
   };
@@ -60,15 +62,56 @@
   }
 
   function renderAiInspector() {
+    const titleEl = $("#inspectorTitle");
+    if (!titleEl) return;
     const node = DATA.aiNodes.find((n) => n.id === state.activeNodeId) || DATA.aiNodes[1];
     const copy = node[state.lang];
-    $("#inspectorTitle").textContent = copy.title;
+    titleEl.textContent = copy.title;
     $("#inspectorDesc").textContent = copy.desc;
     $("#inspectorMetrics").textContent = copy.metrics;
 
     $$(".ai-node").forEach((g) => {
       g.classList.toggle("active", g.getAttribute("data-node-id") === node.id);
     });
+  }
+
+  function renderHeroWorkflows() {
+    const workflows = DATA.enterpriseWorkflows || [];
+    const tabsEl = $("#autoWorkflowTabs");
+    const stepsEl = $("#autoWorkflowSteps");
+    const descEl = $("#autoWorkflowDesc");
+    const metaEl = $("#autoWorkflowMeta");
+    if (!tabsEl || !stepsEl || !descEl || !metaEl || !workflows.length) return;
+
+    const current = workflows.find((w) => w.id === state.activeWorkflowId) || workflows[0];
+    const copy = current[state.lang] || current.en;
+
+    tabsEl.innerHTML = workflows
+      .map((w) => {
+        const wCopy = w[state.lang] || w.en;
+        const isActive = w.id === current.id;
+        return `<button type="button" class="auto-tab-btn ${isActive ? "active" : ""}" data-workflow-id="${w.id}" role="tab" aria-selected="${isActive}">${wCopy.tab}</button>`;
+      })
+      .join("");
+
+    $$(".auto-tab-btn", tabsEl).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeWorkflowId = btn.getAttribute("data-workflow-id");
+        state.workflowPaused = true;
+        renderHeroWorkflows();
+      });
+    });
+
+    stepsEl.innerHTML = copy.steps
+      .map(
+        (step, idx) =>
+          `<span class="auto-step-pill ${idx === 1 || idx === 2 ? "is-agent" : ""}">${step}</span>` +
+          (idx < copy.steps.length - 1 ? `<span class="auto-step-arrow" aria-hidden="true">→</span>` : "")
+      )
+      .join("");
+
+    descEl.textContent = copy.desc;
+    metaEl.textContent = copy.meta;
   }
 
   function renderAiPillars() {
@@ -370,6 +413,7 @@
   function renderAll() {
     applyI18nText();
     renderHeroMetrics();
+    renderHeroWorkflows();
     renderAiInspector();
     renderAiPillars();
     renderServices();
@@ -467,6 +511,20 @@
       $$(".reveal").forEach((el) => io.observe(el));
     } else {
       $$(".reveal").forEach((el) => el.classList.add("visible"));
+    }
+
+    // Auto-cycle Enterprise AI Agent workflows gently on hero stage
+    const dock = $("#heroAutoDock");
+    if (dock && DATA.enterpriseWorkflows?.length > 1) {
+      dock.addEventListener("mouseenter", () => { state.workflowPaused = true; });
+      dock.addEventListener("mouseleave", () => { state.workflowPaused = false; });
+      window.setInterval(() => {
+        if (state.workflowPaused || document.hidden) return;
+        const list = DATA.enterpriseWorkflows;
+        const idx = list.findIndex((w) => w.id === state.activeWorkflowId);
+        state.activeWorkflowId = list[(idx + 1) % list.length].id;
+        renderHeroWorkflows();
+      }, 4600);
     }
 
     // Current year

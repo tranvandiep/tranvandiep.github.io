@@ -23,7 +23,7 @@
   <link rel="icon" href="./favicon.ico?v=20261205-5" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png?v=20261205-5" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261205-5" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261205-11" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261205-12" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -105,77 +105,71 @@
           <div class="hero-metrics" id="heroMetrics"></div>
         </div>
 
-        <!-- Interactive Agentic AI Architecture Panel -->
-        <aside class="ai-console" aria-label="Interactive Agentic AI Architecture">
-          <div class="ai-console-header">
-            <div class="console-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+        <!-- Hero Portrait + Enterprise AI Agent Automation Stage -->
+        <aside class="hero-agent-stage" aria-label="Jack Tran — Enterprise AI Agent Automation">
+          <div class="agent-stage-header">
+            <div class="agent-stage-live">
+              <span class="pulse-dot"></span>
+              <span class="agent-stage-status" data-i18n="hero.stageStatus">AI AGENTS ACTIVE · 24/7 AUTO</span>
             </div>
-            <span class="console-title" data-i18n="hero.diagramTitle">AGENTIC AI PRODUCTION ARCHITECTURE</span>
+            <span class="agent-stage-badge" data-i18n="hero.stageBadge">ENTERPRISE AUTO-OPS</span>
           </div>
 
-          <div class="ai-diagram-wrap">
-            <svg class="ai-svg" viewBox="0 0 740 245" role="img" aria-label="Agentic AI workflow diagram">
-              <defs>
-                <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
-                </marker>
-              </defs>
+          <div class="hero-portrait-wrap">
+            <img
+              src="./assets/hero-jack-tran.jpg?v=20261205-12"
+              alt="Jack Tran — Enterprise AI Agent Architect"
+              class="hero-portrait-img"
+              width="561"
+              height="628"
+            />
+            <div class="hero-portrait-vignette" aria-hidden="true"></div>
 
-              <!-- Base Connections -->
-              <path class="edge-base" d="M 155 120 L 210 120" />
-              <path class="edge-base" d="M 355 104 C 385 104, 385 52, 412 52" />
-              <path class="edge-base" d="M 355 136 C 385 136, 385 192, 412 192" />
-              <path class="edge-base" d="M 556 52 C 584 52, 584 104, 606 104" />
-              <path class="edge-base" d="M 556 192 C 584 192, 584 136, 606 136" />
+            <!-- Floating Glass Card 1: Multi-Agent Pipeline (top-right negative space) -->
+            <div class="agent-float-card agent-float-top">
+              <div class="agent-float-head">
+                <span class="agent-float-icon" aria-hidden="true">⚡</span>
+                <span class="agent-float-title" data-i18n="hero.cardPipelineTitle">Multi-Agent Orchestrator</span>
+              </div>
+              <div class="agent-mini-flow" aria-hidden="true">
+                <span class="flow-chip">Event</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-chip flow-chip-active">AI Agent</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-chip">ERP/CRM</span>
+              </div>
+              <span class="agent-float-sub" data-i18n="hero.cardPipelineSub">LangGraph · OpenClaw · n8n</span>
+            </div>
 
-              <!-- Animated Signal Flows -->
-              <path class="edge-flow" d="M 155 120 L 208 120" marker-end="url(#arrowCyan)" />
-              <path class="edge-flow" d="M 355 104 C 385 104, 385 52, 410 52" marker-end="url(#arrowCyan)" />
-              <path class="edge-flow edge-flow-alt" d="M 355 136 C 385 136, 385 192, 410 192" marker-end="url(#arrowCyan)" />
-              <path class="edge-flow" d="M 556 52 C 584 52, 584 104, 604 104" marker-end="url(#arrowCyan)" />
-              <path class="edge-flow edge-flow-alt" d="M 556 192 C 584 192, 584 136, 604 136" marker-end="url(#arrowCyan)" />
+            <!-- Floating Glass Card 2: Enterprise Auto-Ops ROI (mid-right negative space) -->
+            <div class="agent-float-card agent-float-mid">
+              <span class="agent-float-kicker" data-i18n="hero.cardOpsTitle">Enterprise Automation</span>
+              <strong class="agent-float-metric" data-i18n="hero.cardOpsMetric">-60% Manual Ops</strong>
+              <span class="agent-float-sub" data-i18n="hero.cardOpsSub">CRM · ERP · Support · DevOps</span>
+            </div>
 
-              <!-- Clickable Nodes -->
-              <g class="ai-node" data-node-id="trigger" tabindex="0" role="button">
-                <rect x="14" y="92" width="140" height="56" rx="12" />
-                <text x="84" y="116" text-anchor="middle" class="ai-node-title">Enterprise Event</text>
-                <text x="84" y="134" text-anchor="middle" class="ai-node-sub">Web · Mobile · API</text>
-              </g>
-
-              <g class="ai-node active" data-node-id="orchestrator" tabindex="0" role="button">
-                <rect x="212" y="88" width="144" height="64" rx="12" />
-                <text x="284" y="115" text-anchor="middle" class="ai-node-title">Agentic Router</text>
-                <text x="284" y="135" text-anchor="middle" class="ai-node-sub">LangGraph · OpenClaw</text>
-              </g>
-
-              <g class="ai-node" data-node-id="llm" tabindex="0" role="button">
-                <rect x="414" y="24" width="142" height="56" rx="12" />
-                <text x="485" y="48" text-anchor="middle" class="ai-node-title">LLM Reasoning</text>
-                <text x="485" y="66" text-anchor="middle" class="ai-node-sub">Claude · Gemini</text>
-              </g>
-
-              <g class="ai-node" data-node-id="automation" tabindex="0" role="button">
-                <rect x="414" y="164" width="142" height="56" rx="12" />
-                <text x="485" y="188" text-anchor="middle" class="ai-node-title">Workflow Engine</text>
-                <text x="485" y="206" text-anchor="middle" class="ai-node-sub">n8n · PicoClaw</text>
-              </g>
-
-              <g class="ai-node" data-node-id="enterprise" tabindex="0" role="button">
-                <rect x="608" y="92" width="120" height="56" rx="12" />
-                <text x="668" y="116" text-anchor="middle" class="ai-node-title">Prod Core</text>
-                <text x="668" y="134" text-anchor="middle" class="ai-node-sub">Spring · K8s</text>
-              </g>
-            </svg>
+            <!-- Identity Pill (bottom-left) -->
+            <div class="portrait-id-pill">
+              <span class="portrait-id-name">Jack Tran</span>
+              <span class="portrait-id-role" data-i18n="hero.portraitRole">AI Agent Architect · 15+ Yrs</span>
+            </div>
           </div>
 
-          <div class="ai-node-inspector" id="aiInspector">
-            <div class="inspector-top">
-              <span class="inspector-title" id="inspectorTitle"></span>
-              <span class="inspector-hint" data-i18n="hero.diagramHint">Click any node to inspect</span>
+          <!-- Interactive Live Enterprise AI Agent Workflow Dock -->
+          <div class="hero-auto-dock" id="heroAutoDock">
+            <div class="auto-dock-head">
+              <span class="auto-dock-label" data-i18n="hero.autoDockLabel">LIVE ENTERPRISE AGENT WORKFLOWS</span>
+              <span class="auto-dock-state">
+                <span class="auto-dock-dot"></span>
+                <span data-i18n="hero.autoDockStatus">Auto-Executed</span>
+              </span>
             </div>
-            <p class="inspector-desc" id="inspectorDesc"></p>
-            <div class="inspector-metrics" id="inspectorMetrics"></div>
+            <div class="auto-dock-tabs" id="autoWorkflowTabs" role="tablist" aria-label="Enterprise AI Agent Workflows"></div>
+            <div class="auto-dock-detail">
+              <div class="auto-dock-steps" id="autoWorkflowSteps"></div>
+              <p class="auto-dock-desc" id="autoWorkflowDesc"></p>
+              <div class="auto-dock-meta" id="autoWorkflowMeta"></div>
+            </div>
           </div>
         </aside>
       </div>
@@ -347,7 +341,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/data.js?v=20261205-11"></script>
-  <script src="./js/app.js?v=20261205-11"></script>
+  <script src="./js/data.js?v=20261205-12"></script>
+  <script src="./js/app.js?v=20261205-12"></script>
 </body>
 </html>

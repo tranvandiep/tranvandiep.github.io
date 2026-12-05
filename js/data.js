@@ -48,6 +48,16 @@ window.PORTFOLIO_DATA = {
         ],
         diagramTitle: "AGENTIC AI PRODUCTION ARCHITECTURE",
         diagramHint: "Click any node to inspect stack & engineering focus",
+        stageStatus: "AI AGENTS ACTIVE · 24/7 AUTO",
+        stageBadge: "ENTERPRISE AUTO-OPS",
+        cardPipelineTitle: "Multi-Agent Orchestrator",
+        cardPipelineSub: "LangGraph · OpenClaw · n8n",
+        cardOpsTitle: "Enterprise Automation",
+        cardOpsMetric: "-60% Manual Ops",
+        cardOpsSub: "CRM · ERP · Support · DevOps",
+        portraitRole: "AI Agent Architect · 15+ Yrs",
+        autoDockLabel: "LIVE ENTERPRISE AGENT WORKFLOWS",
+        autoDockStatus: "Auto-Executed",
       },
       aiSection: {
         eyebrow: "CORE SPECIALIZATION",
@@ -250,6 +260,16 @@ window.PORTFOLIO_DATA = {
         ],
         diagramTitle: "KIẾN TRÚC AGENTIC AI TRONG PRODUCTION",
         diagramHint: "Nhấn vào từng node để xem công nghệ & cách triển khai",
+        stageStatus: "AI AGENT HOẠT ĐỘNG · TỰ ĐỘNG 24/7",
+        stageBadge: "TỰ ĐỘNG HÓA DOANH NGHIỆP",
+        cardPipelineTitle: "Điều Phối Đa AI Agent",
+        cardPipelineSub: "LangGraph · OpenClaw · n8n",
+        cardOpsTitle: "Vận Hành Doanh Nghiệp Tự Động",
+        cardOpsMetric: "-60% Thao tác thủ công",
+        cardOpsSub: "CRM · ERP · CSKH · DevOps",
+        portraitRole: "Kiến trúc sư AI Agent · 15+ Năm",
+        autoDockLabel: "LUỒNG AI AGENT TỰ ĐỘNG CHO DOANH NGHIỆP",
+        autoDockStatus: "Đang chạy tự động",
       },
       aiSection: {
         eyebrow: "TRỌNG TÂM CHUYÊN MÔN",
@@ -419,6 +439,69 @@ window.PORTFOLIO_DATA = {
       },
     },
   },
+
+  enterpriseWorkflows: [
+    {
+      id: "crm",
+      en: {
+        tab: "CRM & Sales",
+        steps: ["Inbound Lead", "AI Qualify", "CRM / Zalo Sync", "Auto Proposal"],
+        desc: "Qualifies inbound leads 24/7, enriches company context, syncs directly into CRM/Zalo, and drafts tailored proposals automatically.",
+        meta: "LangGraph · n8n · Zalo / CRM API",
+      },
+      vi: {
+        tab: "CRM & Kinh doanh",
+        steps: ["Khách hàng mới", "AI phân loại", "Đồng bộ CRM/Zalo", "Tự gửi báo giá"],
+        desc: "Tự động phân loại khách hàng 24/7, tổng hợp nhu cầu, đồng bộ CRM/Zalo và soạn thảo báo giá hoàn chỉnh không cần thao tác tay.",
+        meta: "LangGraph · n8n · Zalo / CRM API",
+      },
+    },
+    {
+      id: "erp",
+      en: {
+        tab: "ERP & Docs",
+        steps: ["Invoice / PDF", "OCR + RAG Agent", "Rule Check", "ERP Update"],
+        desc: "Extracts contracts, invoices, and reports with AI verification loops, validates business rules, and posts clean records to ERP/Spring backends.",
+        meta: "Claude · Gemini · Spring Boot · Kafka",
+      },
+      vi: {
+        tab: "ERP & Tài liệu",
+        steps: ["Hợp đồng / PDF", "Agent OCR + RAG", "Kiểm tra chéo", "Cập nhật ERP"],
+        desc: "Tự động trích xuất dữ liệu hợp đồng, hóa đơn bằng vòng kiểm chứng AI, đối chiếu nghiệp vụ và cập nhật thẳng vào hệ thống ERP.",
+        meta: "Claude · Gemini · Spring Boot · Kafka",
+      },
+    },
+    {
+      id: "support",
+      en: {
+        tab: "24/7 Support",
+        steps: ["User Ticket", "Knowledge RAG", "Auto Resolve", "Smart Escalate"],
+        desc: "Resolves repetitive customer & internal IT tickets instantly from verified company knowledge bases with human-in-the-loop escalation.",
+        meta: "OpenClaw · PicoClaw · Vector RAG",
+      },
+      vi: {
+        tab: "CSKH 24/7",
+        steps: ["Yêu cầu khách", "Tra cứu RAG", "Tự động xử lý", "Chuyển cấp thông minh"],
+        desc: "Giải đáp yêu cầu khách hàng và vận hành nội bộ tức thì dựa trên kho tri thức doanh nghiệp, chỉ chuyển nhân sự khi thực sự cần.",
+        meta: "OpenClaw · PicoClaw · Vector RAG",
+      },
+    },
+    {
+      id: "devops",
+      en: {
+        tab: "DevOps & QA",
+        steps: ["Code / Event", "Worker Agent", "Verifier Audit", "Safe Deploy"],
+        desc: "Dual-agent worker/verifier pipelines automate code review, regression testing, log triage, and cost-controlled cloud deployments.",
+        meta: "Master Orchestrator · Docker · K8s",
+      },
+      vi: {
+        tab: "DevOps & QA",
+        steps: ["Code / Sự kiện", "Worker Agent", "Verifier kiểm chứng", "Triển khai an toàn"],
+        desc: "Kiến trúc đa Agent Worker/Verifier tự động kiểm thử, rà soát lỗi, phân tích log và tối ưu chi phí vận hành trên Cloud/K8s.",
+        meta: "Master Orchestrator · Docker · K8s",
+      },
+    },
+  ],
 
   aiNodes: [
     {
