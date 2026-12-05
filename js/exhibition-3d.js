@@ -97,7 +97,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = 1.28;
 container.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -115,11 +115,11 @@ controls.addEventListener("start", () => {
   camTransition = null;
 });
 
-// Lighting
-const hemiLight = new THREE.HemisphereLight(0xbce8ff, 0x0b1220, 0.85);
+// Lighting (balanced high-visibility twilight studio + soft fill)
+const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x263b5e, 1.55);
 scene.add(hemiLight);
 
-const dirLight = new THREE.DirectionalLight(0xffffff, 1.15);
+const dirLight = new THREE.DirectionalLight(0xffffff, 1.65);
 dirLight.position.set(14, 24, 14);
 dirLight.castShadow = true;
 dirLight.shadow.mapSize.set(2048, 2048);
@@ -132,8 +132,12 @@ dirLight.shadow.camera.bottom = -24;
 dirLight.shadow.bias = -0.0005;
 scene.add(dirLight);
 
-const centerPointLight = new THREE.PointLight(0x22d3ee, 1.8, 18);
-centerPointLight.position.set(0, 5.5, 0);
+const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.85);
+fillLight.position.set(-16, 14, -14);
+scene.add(fillLight);
+
+const centerPointLight = new THREE.PointLight(0x38bdf8, 2.4, 26);
+centerPointLight.position.set(0, 6.0, 0);
 scene.add(centerPointLight);
 
 const exhibitSpotlight = new THREE.PointLight(0x34d399, 0, 12);
@@ -144,16 +148,16 @@ scene.add(exhibitSpotlight);
    Exhibition Hall Architecture
    ========================================================================== */
 const floorMat = new THREE.MeshStandardMaterial({
-  color: 0x070d18,
-  roughness: 0.35,
-  metalness: 0.25,
+  color: 0x17253d,
+  roughness: 0.38,
+  metalness: 0.22,
 });
 const floor = new THREE.Mesh(new THREE.CircleGeometry(27, 64), floorMat);
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
 scene.add(floor);
 
-const gridHelper = new THREE.GridHelper(48, 48, 0x1e3a5f, 0x101c30);
+const gridHelper = new THREE.GridHelper(48, 48, 0x3b6394, 0x223859);
 gridHelper.position.y = 0.01;
 scene.add(gridHelper);
 
@@ -236,7 +240,7 @@ function makeBuildingWindowTexture(paletteIdx) {
   canvas.height = 512;
   const ctx = canvas.getContext("2d");
 
-  const baseColors = ["#0c1526", "#101b30", "#0e1a29", "#132038"];
+  const baseColors = ["#182946", "#1d3052", "#172d44", "#203457"];
   const litPalettes = [
     ["#38bdf8", "#e0f2fe", "#fef3c7", "#22d3ee"],
     ["#fef08a", "#fde68a", "#e2e8f0", "#38bdf8"],
@@ -513,8 +517,8 @@ function makeProjectScreenTexture(project, accentHex, lang) {
 
   // Background gradient
   const grad = ctx.createLinearGradient(0, 0, 512, 320);
-  grad.addColorStop(0, "#0b1426");
-  grad.addColorStop(1, "#060b16");
+  grad.addColorStop(0, "#142442");
+  grad.addColorStop(1, "#0d182e");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 320);
 
@@ -670,9 +674,9 @@ function createHumanAvatar() {
 
   const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c29b, roughness: 0.55 });
   const hairMat = new THREE.MeshStandardMaterial({ color: 0x1a1d26, roughness: 0.7 });
-  const jacketMat = new THREE.MeshStandardMaterial({ color: 0x16243d, roughness: 0.45, metalness: 0.15 });
-  const shirtMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 });
-  const pantsMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65 });
+  const jacketMat = new THREE.MeshStandardMaterial({ color: 0x253c66, roughness: 0.42, metalness: 0.15 });
+  const shirtMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e2f4d, roughness: 0.6 });
   const shoeMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 });
   const accentMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
   const glassesMat = new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.6, roughness: 0.2 });
@@ -1349,19 +1353,20 @@ function applyTheme3d(theme) {
   localStorage.setItem("jt_theme", theme);
 
   const isLight = theme === "light";
-  const bgHex = isLight ? 0xd6e8fb : 0x050a16;
+  const bgHex = isLight ? 0xd6e8fb : 0x111d36;
   scene.background = new THREE.Color(bgHex);
-  scene.fog = new THREE.FogExp2(bgHex, isLight ? 0.0052 : 0.0068);
-  floorMat.color.setHex(isLight ? 0xdbe7f5 : 0x070d18);
-  daisMat.color.setHex(isLight ? 0xcbd8ea : 0x0f1a2e);
-  hemiLight.intensity = isLight ? 1.35 : 0.88;
-  dirLight.intensity = isLight ? 1.3 : 1.15;
+  scene.fog = new THREE.FogExp2(bgHex, isLight ? 0.0046 : 0.0044);
+  floorMat.color.setHex(isLight ? 0xdbe7f5 : 0x17253d);
+  daisMat.color.setHex(isLight ? 0xcbd8ea : 0x223656);
+  hemiLight.intensity = isLight ? 1.55 : 1.55;
+  dirLight.intensity = isLight ? 1.45 : 1.65;
+  fillLight.intensity = isLight ? 0.65 : 0.9;
 
   if (cityResources.groundMat) {
-    cityResources.groundMat.color.setHex(isLight ? 0xbdd1e8 : 0x040812);
+    cityResources.groundMat.color.setHex(isLight ? 0xbdd1e8 : 0x0e192e);
   }
   cityResources.buildingMats.forEach((m) => {
-    m.emissiveIntensity = isLight ? 0.16 : 0.58;
+    m.emissiveIntensity = isLight ? 0.2 : 0.82;
   });
 
   const btn = $("#themeToggle3d");

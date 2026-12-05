@@ -4,23 +4,23 @@
    ========================================================================== */
 
 :root {
-  --bg: #060a12;
-  --bg-elevated: #0c1322;
-  --bg-card: rgba(15, 23, 42, 0.72);
-  --bg-card-hover: rgba(20, 31, 56, 0.92);
-  --bg-glass: rgba(6, 10, 18, 0.78);
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(34, 211, 238, 0.36);
+  --bg: #0d1526;
+  --bg-elevated: #152238;
+  --bg-card: rgba(24, 37, 61, 0.84);
+  --bg-card-hover: rgba(31, 48, 79, 0.95);
+  --bg-glass: rgba(15, 25, 44, 0.86);
+  --border: rgba(148, 163, 184, 0.24);
+  --border-strong: rgba(56, 189, 248, 0.48);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 
-  --accent: #22d3ee;
-  --accent-strong: #06b6d4;
-  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.16);
   --emerald: #34d399;
-  --emerald-soft: rgba(52, 211, 153, 0.12);
+  --emerald-soft: rgba(52, 211, 153, 0.16);
   --amber: #fbbf24;
 
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
