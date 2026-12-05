@@ -227,6 +227,20 @@ a {
   color: var(--text-primary);
 }
 
+.icon-pill-3d {
+  gap: 5px;
+  color: var(--accent);
+  border-color: rgba(34, 211, 238, 0.35);
+  background: var(--accent-soft);
+}
+
+.icon-pill-3d:hover {
+  color: #03111a;
+  background: linear-gradient(135deg, var(--accent), var(--emerald));
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.28);
+}
+
 .mobile-menu-btn {
   display: none;
   width: 38px;

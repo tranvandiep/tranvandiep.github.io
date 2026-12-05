@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jack Tran — 3D Interactive AI &amp; Engineering Exhibition</title>
+  <meta
+    name="description"
+    content="Explore Jack Tran's 3D Interactive Exhibition Hall — walk with his 3D avatar across AI Agent, Enterprise Fullstack, Mobile & Smart TV projects and Tech Stack."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css?v=20261205-3" />
+  <link rel="stylesheet" href="./css/exhibition-3d.css?v=20261205-3" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.168.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.168.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="exhibition-body">
+  <!-- Fullscreen 3D Canvas Container -->
+  <div id="canvasContainer" class="canvas-container" aria-label="3D Exhibition Hall Canvas"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <div class="loading-title" id="loadingTitle">Initializing 3D Exhibition Hall...</div>
+      <div class="loading-sub" id="loadingSub">Loading Jack Tran's AI, Enterprise &amp; Mobile Showcases</div>
+    </div>
+  </div>
+
+  <!-- Floating 3D Speech Bubble (anchored above character head) -->
+  <div id="speechBubble" class="speech-bubble hidden" role="status" aria-live="polite">
+    <span class="speech-sender">Jack Tran</span>
+    <p id="speechText" class="speech-text"></p>
+  </div>
+
+  <!-- Top HUD Navigation -->
+  <header class="hud-topbar">
+    <div class="hud-brand">
+      <span class="brand-mark">JT</span>
+      <div class="hud-brand-text">
+        <span class="hud-brand-name">JACK TRAN · 3D EXHIBITION</span>
+        <span class="hud-brand-sub" id="hudStatusText">Center Stage · Ready to guide you</span>
+      </div>
+    </div>
+
+    <!-- Quick Zone Navigation -->
+    <nav class="zone-bar" id="zoneBar" aria-label="Exhibition Zones">
+      <button type="button" class="zone-pill active" data-zone="center" id="zoneCenterBtn">Center</button>
+      <button type="button" class="zone-pill" data-zone="ai" id="zoneAiBtn">AI Lab</button>
+      <button type="button" class="zone-pill" data-zone="enterprise" id="zoneEnterpriseBtn">Enterprise</button>
+      <button type="button" class="zone-pill" data-zone="mobile" id="zoneMobileBtn">Mobile &amp; TV</button>
+      <button type="button" class="zone-pill" data-zone="tech" id="zoneTechBtn">Tech Stack</button>
+    </nav>
+
+    <!-- Mode, Language, Theme & Back to 2D -->
+    <div class="hud-actions">
+      <button id="resetCamBtn" class="icon-pill" type="button" title="Reset Camera">⟲</button>
+      <button id="langToggle3d" class="icon-pill" type="button" title="Switch Language (EN / VI)">VI</button>
+      <button id="themeToggle3d" class="icon-pill" type="button" title="Toggle Dark / Light Theme">☀</button>
+      <a id="back2dBtn" href="./index.html" class="btn btn-primary btn-sm">2D Portfolio</a>
+    </div>
+  </header>
+
+  <!-- Floating Hover Tooltip for 3D Objects -->
+  <div id="hoverTooltip" class="hover-tooltip hidden"></div>
+
+  <!-- Slide-in Presentation Drawer (Right) -->
+  <aside id="presentationDrawer" class="presentation-drawer" aria-label="Exhibit Details">
+    <div class="drawer-header">
+      <div>
+        <span id="drawerBadge" class="project-badge">AI Flagship</span>
+        <h2 id="drawerTitle" class="drawer-title"></h2>
+        <div id="drawerSub" class="drawer-sub"></div>
+      </div>
+      <button id="drawerCloseBtn" class="modal-close" type="button" aria-label="Close">×</button>
+    </div>
+
+    <div id="drawerBody" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <a
+        href="./assets/CV_Jack_Tran_Senior_Fullstack_AI.pdf"
+        download
+        class="btn btn-secondary btn-sm"
+        id="drawerCvBtn"
+      >Download CV</a>
+      <a
+        href="mailto:ziczacgroup@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20AI%20%26%20Fullstack"
+        class="btn btn-primary btn-sm"
+        id="drawerContactBtn"
+      >Contact Jack</a>
+    </div>
+  </aside>
+
+  <!-- Floating Concierge Chat & Quick Guide (Bottom) -->
+  <section class="concierge-dock" aria-label="Ask Jack 3D Guide">
+    <div id="chatLog" class="chat-log collapsed">
+      <div class="chat-log-header">
+        <span id="chatLogTitle">Ask Jack — 3D Tour Guide</span>
+        <button id="toggleLogBtn" type="button" class="chat-min-btn" title="Expand / Collapse">▾</button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+    </div>
+
+    <div class="quick-chips" id="quickChips"></div>
+
+    <form id="conciergeForm" class="concierge-form" autocomplete="off">
+      <input
+        id="conciergeInput"
+        type="text"
+        class="concierge-input"
+        placeholder="Ask about any project or technology (e.g. Master Orchestrator, FPT Chat, AI stack)..."
+      />
+      <button type="submit" class="btn btn-primary btn-sm" id="conciergeSendBtn">Ask</button>
+    </form>
+  </section>
+
+  <!-- Controls Hint -->
+  <div class="controls-hint" id="controlsHint">
+    Drag to orbit · Scroll to zoom · Click any booth or ask Jack below
+  </div>
+
+  <div class="toast" id="toast3d" role="status" aria-live="polite"></div>
+
+  <script src="./js/data.js?v=20261205-3"></script>
+  <script src="./js/concierge.js?v=20261205-3"></script>
+  <script type="module" src="./js/exhibition-3d.js?v=20261205-3"></script>
+</body>
+</html>
