@@ -88,7 +88,7 @@ const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 const container = $("#canvasContainer");
 const scene = new THREE.Scene();
 
-const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 140);
+const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 260);
 camera.position.set(0, 10.5, 16.5);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -226,6 +226,255 @@ const particleMat = new THREE.PointsMaterial({
 });
 const particles = new THREE.Points(particleGeo, particleMat);
 scene.add(particles);
+
+/* ==========================================================================
+   360° Modern City Skyline & Sky Pavilion Terrace Surroundings
+   ========================================================================== */
+function makeBuildingWindowTexture(paletteIdx) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+
+  const baseColors = ["#0c1526", "#101b30", "#0e1a29", "#132038"];
+  const litPalettes = [
+    ["#38bdf8", "#e0f2fe", "#fef3c7", "#22d3ee"],
+    ["#fef08a", "#fde68a", "#e2e8f0", "#38bdf8"],
+    ["#34d399", "#a7f3d0", "#e0f2fe", "#7dd3fc"],
+    ["#f8fafc", "#bae6fd", "#fde68a", "#22d3ee"],
+  ];
+
+  ctx.fillStyle = baseColors[paletteIdx % baseColors.length];
+  ctx.fillRect(0, 0, 256, 512);
+
+  // Subtle vertical architectural mullions
+  ctx.fillStyle = "rgba(148, 163, 184, 0.08)";
+  for (let x = 0; x < 256; x += 32) {
+    ctx.fillRect(x, 0, 2, 512);
+  }
+
+  // Deterministic pseudo-random lit office windows
+  let seed = (paletteIdx + 1) * 9301 + 49297;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  const cols = 8;
+  const rows = 26;
+  const padX = 6;
+  const padY = 5;
+  const cellW = 256 / cols;
+  const cellH = 512 / rows;
+  const colors = litPalettes[paletteIdx % litPalettes.length];
+
+  for (let r = 0; r < rows; r++) {
+    // Occasional dark mechanical floor band
+    if (r % 9 === 4) continue;
+    const floorDensity = 0.32 + rand() * 0.42;
+    for (let c = 0; c < cols; c++) {
+      const lit = rand() < floorDensity;
+      if (lit) {
+        ctx.fillStyle = colors[Math.floor(rand() * colors.length)];
+        ctx.globalAlpha = 0.52 + rand() * 0.44;
+      } else {
+        ctx.fillStyle = "#1e293b";
+        ctx.globalAlpha = 0.45;
+      }
+      ctx.fillRect(c * cellW + padX, r * cellH + padY, cellW - padX * 2, cellH - padY * 2);
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const cityResources = {
+  groundMat: null,
+  buildingMats: [],
+  beacons: [],
+  trafficPulses: [],
+  glassRailMat: null,
+};
+
+function createCitySkyline() {
+  const cityGroup = new THREE.Group();
+
+  // 1. Glass Balustrade Terrace Perimeter around the Exhibition Hall (r = 25.6)
+  const curb = new THREE.Mesh(
+    new THREE.RingGeometry(24.8, 26.8, 72),
+    new THREE.MeshStandardMaterial({ color: 0x0f1a2d, roughness: 0.4, metalness: 0.5 })
+  );
+  curb.rotation.x = -Math.PI / 2;
+  curb.position.y = 0.03;
+  cityGroup.add(curb);
+
+  const glassRailMat = new THREE.MeshStandardMaterial({
+    color: 0x38bdf8,
+    transparent: true,
+    opacity: 0.16,
+    roughness: 0.1,
+    metalness: 0.6,
+    side: THREE.DoubleSide,
+  });
+  cityResources.glassRailMat = glassRailMat;
+  const glassRail = new THREE.Mesh(new THREE.CylinderGeometry(25.6, 25.6, 1.15, 72, 1, true), glassRailMat);
+  glassRail.position.y = 0.6;
+  cityGroup.add(glassRail);
+
+  const topRail = new THREE.Mesh(
+    new THREE.TorusGeometry(25.6, 0.06, 10, 84),
+    new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.6 })
+  );
+  topRail.rotation.x = Math.PI / 2;
+  topRail.position.y = 1.18;
+  cityGroup.add(topRail);
+
+  // 2. Urban Base Plane below the Sky Pavilion (y = -3.0)
+  const cityGroundMat = new THREE.MeshStandardMaterial({
+    color: 0x040812,
+    roughness: 0.85,
+    metalness: 0.15,
+  });
+  cityResources.groundMat = cityGroundMat;
+  const cityGround = new THREE.Mesh(new THREE.CircleGeometry(140, 72), cityGroundMat);
+  cityGround.rotation.x = -Math.PI / 2;
+  cityGround.position.y = -3.0;
+  cityGroup.add(cityGround);
+
+  // Subtle glowing metropolitan avenue rings below
+  [31, 46, 64, 84].forEach((r, i) => {
+    const road = new THREE.Mesh(
+      new THREE.RingGeometry(r - 0.18, r + 0.18, 84),
+      new THREE.MeshBasicMaterial({
+        color: i % 2 === 0 ? 0x0ea5e9 : 0x10b981,
+        transparent: true,
+        opacity: 0.22,
+        side: THREE.DoubleSide,
+      })
+    );
+    road.rotation.x = -Math.PI / 2;
+    road.position.y = -2.92;
+    cityGroup.add(road);
+  });
+
+  // Animated city light-stream traffic orbiting the avenues
+  const trafficConfigs = [
+    { radius: 31.2, speed: 0.18, color: 0x22d3ee, count: 6 },
+    { radius: 46.2, speed: -0.12, color: 0xfbbf24, count: 8 },
+    { radius: 64.2, speed: 0.09, color: 0x34d399, count: 8 },
+  ];
+  trafficConfigs.forEach((tc) => {
+    for (let i = 0; i < tc.count; i++) {
+      const car = new THREE.Mesh(
+        new THREE.BoxGeometry(0.35, 0.12, 2.2),
+        new THREE.MeshBasicMaterial({ color: tc.color })
+      );
+      const angle = (i / tc.count) * Math.PI * 2;
+      car.position.set(Math.cos(angle) * tc.radius, -2.84, Math.sin(angle) * tc.radius);
+      car.rotation.y = -angle;
+      cityGroup.add(car);
+      cityResources.trafficPulses.push({ mesh: car, radius: tc.radius, speed: tc.speed, angle });
+    }
+  });
+
+  // 3. Modern Procedural Skyscrapers (2 concentric rings = 68 towers)
+  const windowTextures = [0, 1, 2, 3].map((i) => makeBuildingWindowTexture(i));
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5, metalness: 0.4 });
+  const crownColors = [0x22d3ee, 0x38bdf8, 0x34d399, 0xfbbf24];
+
+  let bSeed = 20261205;
+  const nextRand = () => {
+    bSeed = (bSeed * 16807) % 2147483647;
+    return (bSeed - 1) / 2147483646;
+  };
+
+  function placeTower(x, z, w, d, h, texIdx, isHero) {
+    const tex = windowTextures[texIdx % windowTextures.length];
+    const sideMat = new THREE.MeshStandardMaterial({
+      map: tex,
+      emissiveMap: tex,
+      emissive: new THREE.Color(0xffffff),
+      emissiveIntensity: 0.55,
+      roughness: 0.25,
+      metalness: 0.55,
+    });
+    cityResources.buildingMats.push(sideMat);
+
+    const mats = [sideMat, sideMat, roofMat, roofMat, sideMat, sideMat];
+    const tower = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats);
+    tower.position.set(x, -3.0 + h / 2, z);
+    tower.rotation.y = Math.atan2(-x, -z);
+    cityGroup.add(tower);
+
+    // Modern stepped crown & glowing LED rooftop frame on medium/tall towers
+    if (h > 22) {
+      const crownColor = crownColors[texIdx % crownColors.length];
+      const crownH = h * 0.14;
+      const crown = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, crownH, d * 0.72), mats);
+      crown.position.set(x, -3.0 + h + crownH / 2, z);
+      crown.rotation.y = tower.rotation.y;
+      cityGroup.add(crown);
+
+      const ledRim = new THREE.Mesh(
+        new THREE.BoxGeometry(w * 0.75, 0.22, d * 0.75),
+        new THREE.MeshBasicMaterial({ color: crownColor })
+      );
+      ledRim.position.set(x, -3.0 + h + crownH + 0.12, z);
+      ledRim.rotation.y = tower.rotation.y;
+      cityGroup.add(ledRim);
+
+      // Tall hero spires with glowing antenna & pulsing aviation beacon
+      if (isHero) {
+        const spireH = 5.5 + nextRand() * 4.5;
+        const spire = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.16, spireH, 8),
+          new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.2 })
+        );
+        spire.position.set(x, -3.0 + h + crownH + spireH / 2, z);
+        cityGroup.add(spire);
+
+        const beaconMat = new THREE.MeshBasicMaterial({ color: crownColor });
+        const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 10), beaconMat);
+        beacon.position.set(x, -3.0 + h + crownH + spireH + 0.2, z);
+        cityGroup.add(beacon);
+        cityResources.beacons.push({ mat: beaconMat, phase: nextRand() * Math.PI * 2 });
+      }
+    }
+  }
+
+  // Inner skyline ring (28 mid-to-tall towers, r = 34..45)
+  const innerCount = 28;
+  for (let i = 0; i < innerCount; i++) {
+    const angle = (i / innerCount) * Math.PI * 2 + (nextRand() - 0.5) * 0.08;
+    const rad = 34 + nextRand() * 11;
+    const w = 3.2 + nextRand() * 3.0;
+    const d = 3.2 + nextRand() * 3.0;
+    const isHero = i % 4 === 0;
+    const h = isHero ? 30 + nextRand() * 18 : 13 + nextRand() * 16;
+    placeTower(Math.cos(angle) * rad, Math.sin(angle) * rad, w, d, h, i, isHero);
+  }
+
+  // Outer skyline ring (40 soaring skyscrapers, r = 52..82)
+  const outerCount = 40;
+  for (let i = 0; i < outerCount; i++) {
+    const angle = (i / outerCount) * Math.PI * 2 + (nextRand() - 0.5) * 0.09;
+    const rad = 52 + nextRand() * 30;
+    const w = 4.2 + nextRand() * 4.6;
+    const d = 4.2 + nextRand() * 4.6;
+    const isHero = i % 5 === 0;
+    const h = isHero ? 44 + nextRand() * 24 : 20 + nextRand() * 26;
+    placeTower(Math.cos(angle) * rad, Math.sin(angle) * rad, w, d, h, i + 1, isHero);
+  }
+
+  scene.add(cityGroup);
+}
+
+createCitySkyline();
 
 /* ==========================================================================
    Canvas Texture Generators (Crisp Screens & Zone Banners)
@@ -1100,13 +1349,20 @@ function applyTheme3d(theme) {
   localStorage.setItem("jt_theme", theme);
 
   const isLight = theme === "light";
-  const bgHex = isLight ? 0xeef4fb : 0x050912;
+  const bgHex = isLight ? 0xd6e8fb : 0x050a16;
   scene.background = new THREE.Color(bgHex);
-  scene.fog = new THREE.FogExp2(bgHex, isLight ? 0.015 : 0.02);
+  scene.fog = new THREE.FogExp2(bgHex, isLight ? 0.0052 : 0.0068);
   floorMat.color.setHex(isLight ? 0xdbe7f5 : 0x070d18);
   daisMat.color.setHex(isLight ? 0xcbd8ea : 0x0f1a2e);
-  hemiLight.intensity = isLight ? 1.25 : 0.85;
-  dirLight.intensity = isLight ? 1.25 : 1.15;
+  hemiLight.intensity = isLight ? 1.35 : 0.88;
+  dirLight.intensity = isLight ? 1.3 : 1.15;
+
+  if (cityResources.groundMat) {
+    cityResources.groundMat.color.setHex(isLight ? 0xbdd1e8 : 0x040812);
+  }
+  cityResources.buildingMats.forEach((m) => {
+    m.emissiveIntensity = isLight ? 0.16 : 0.58;
+  });
 
   const btn = $("#themeToggle3d");
   if (btn) btn.textContent = isLight ? "☾" : "☀";
@@ -1303,6 +1559,20 @@ function animate() {
 
   // Ambient rotation of neural dust particles
   particles.rotation.y = elapsed * 0.025;
+
+  // Animate surrounding city light-stream traffic & rooftop aviation beacons
+  for (let i = 0; i < cityResources.trafficPulses.length; i++) {
+    const tp = cityResources.trafficPulses[i];
+    tp.angle += tp.speed * dt;
+    tp.mesh.position.x = Math.cos(tp.angle) * tp.radius;
+    tp.mesh.position.z = Math.sin(tp.angle) * tp.radius;
+    tp.mesh.rotation.y = -tp.angle;
+  }
+  for (let i = 0; i < cityResources.beacons.length; i++) {
+    const b = cityResources.beacons[i];
+    const pulse = 0.45 + 0.55 * Math.sin(elapsed * 2.4 + b.phase);
+    b.mat.color.setHSL(0.52, 0.9, 0.35 + pulse * 0.35);
+  }
 
   // Smooth Camera Glide
   if (camTransition) {
